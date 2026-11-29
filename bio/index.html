@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Malvora Hub</title><meta name="description" content="IA no WhatsApp que atende, agenda e cobra pela sua empresa. Converse com a Malu.">
+<title>Malvora Hub</title><meta name="description" content="IA no WhatsApp e no Instagram que atende, agenda e cobra pela sua empresa. Teste grátis, sem cartão.">
 <meta name="theme-color" content="#0A0A0F">
 <link rel="icon" href="/marca.svg" type="image/svg+xml"><link rel="preload" href="/fontes/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/comum.css">
@@ -35,6 +35,8 @@ h1{font-size:clamp(1.7rem,1.3rem + 2vw,2.2rem)}
 .links{display:flex;flex-direction:column;gap:10px;text-align:left}
 .btn .ico{display:flex;align-items:center;gap:12px}
 .btn .ico img{width:26px;height:26px;border-radius:7px}
+.btn .txt{display:flex;flex-direction:column;gap:2px}.btn .sub{font:400 .8rem/1.3 var(--f-body,inherit);font-style:normal;color:var(--muted)}
+.btn small.novo{opacity:1;color:var(--emerald)}
 .li{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#0A66C2;color:#fff;font:800 .9rem/1 var(--f-sans,sans-serif)}
 .nota{color:var(--body);margin:0;font-size:.9375rem}
 .foot{justify-content:center}
@@ -54,20 +56,13 @@ h1{font-size:clamp(1.7rem,1.3rem + 2vw,2.2rem)}
   <h1>Sua empresa atende, agenda e cobra <span class="em">sozinha.</span></h1>
  </section>
 
- <div class="crono" role="timer" aria-label="Contagem para o lançamento em 10 de novembro">
-  <div><b id="d">00</b><span>dias</span></div><i>:</i>
-  <div><b id="h">00</b><span>horas</span></div><i>:</i>
-  <div><b id="m">00</b><span>min</span></div><i>:</i>
-  <div><b id="s">00</b><span>seg</span></div>
- </div>
-
- <p class="nota">A Malvora coloca uma IA no WhatsApp da sua empresa: ela responde na hora, agenda, lembra e cobra, e você acompanha tudo pelo portal.</p>
- <p id="vipTxt" class="nota"><b style="color:var(--fg)">Lista VIP encerrada.</b> Obrigado a quem entrou! O teste grátis abre à meia-noite.</p>
+ <p class="nota">A Malvora coloca uma IA no WhatsApp e no Instagram da sua empresa: ela responde na hora, agenda, lembra e cobra, e você acompanha tudo pelo portal.</p>
 
  <nav class="links" aria-label="Links">
   <a class="btn pri" href="https://wa.me/5511915074051?text=Oi%2C%20Malu!%20Quero%20conhecer%20a%20Malvora" rel="noopener"><span class="ico"><img src="/marcas/whatsapp.png" alt="">Converse com a Malu</span><small>WHATSAPP</small></a>
-  <a id="portalBtn" class="btn" href="https://portal.malvora.com.br/assinar?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=perfil" hidden><span class="ico">Testar grátis, sem cartão</span><small>PORTAL</small></a>
-  <a id="siteBtn" class="btn" href="https://portal.malvora.com.br/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=perfil" hidden><span class="ico">Conheça a Malvora</span><small>→</small></a>
+  <a class="btn" href="https://portal.malvora.com.br/assinar?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=perfil"><span class="ico">Testar grátis, sem cartão</span><small>PORTAL</small></a>
+  <a class="btn" href="https://wa.me/5511915074051?text=Oi%2C%20Malu!%20Quero%20conhecer%20a%20Malvora%20Social" rel="noopener"><span class="ico"><img src="/marcas/instagram.png" alt=""><span class="txt">Malvora Social<em class="sub">Instagram respondendo comentários e direct</em></span></span><small class="novo">NOVO</small></a>
+  <a class="btn" href="https://portal.malvora.com.br/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=perfil"><span class="ico">Conheça a Malvora</span><small>→</small></a>
   <a class="btn" href="https://www.linkedin.com/company/malvora-hub/" rel="noopener"><span class="ico"><span class="li" aria-hidden="true">in</span>LinkedIn</span><small>→</small></a>
   <a class="btn" href="https://www.instagram.com/malvora_hub" rel="noopener"><span class="ico"><img src="/marcas/instagram.png" alt="">Instagram @malvora_hub</span><small>→</small></a>
  </nav>
@@ -93,12 +88,6 @@ h1{font-size:clamp(1.7rem,1.3rem + 2vw,2.2rem)}
   var i=(vez++*5)%6,img=itens[i]&&itens[i].querySelector('img');if(!img)return;
   FILA.push(VIS[i]);VIS[i]=FILA.shift();img.classList.add('troca');
   setTimeout(function(){img.src='/marcas/'+VIS[i]+'.png';img.onload=function(){img.classList.remove('troca')};},450);},2400);
- var L=new Date('2026-11-10T00:00:00-03:00').getTime(),V=new Date('2026-11-01T00:00:00-03:00').getTime(),p=function(n){return String(n).padStart(2,'0')};
- function t(){var n=Date.now(),r=Math.max(0,L-n),d=Math.floor(r/864e5);r-=d*864e5;var h=Math.floor(r/36e5);r-=h*36e5;var m=Math.floor(r/6e4),s=Math.floor((r-m*6e4)/1e3);
-  ['d','h','m','s'].forEach(function(k,i){document.getElementById(k).textContent=p([d,h,m,s][i])});
-  var lan=n>=L;['portalBtn','siteBtn'].forEach(function(k){document.getElementById(k).hidden=!lan});
-  document.getElementById('vipTxt').hidden=lan;document.querySelector('.crono').hidden=lan;
-  document.querySelector('.tag').textContent=lan?'Já disponível':'Lançamento · 10.11 · 00h';}
- t();setInterval(t,1000);
+ document.querySelector('.tag').textContent='Já disponível';
 })();
 </script></body></html>
