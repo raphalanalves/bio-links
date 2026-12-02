@@ -1,6 +1,11 @@
 {
   "routes": [
     {
+      "route": "/falar",
+      "redirect": "https://ig.me/m/malvora_hub",
+      "statusCode": 302
+    },
+    {
       "route": "/marcas/*",
       "headers": {
         "Cache-Control": "public, max-age=86400"
